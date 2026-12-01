@@ -1,0 +1,20 @@
+Total Annual Sales = SUM('EV Master'[annual_sales_units])
+
+Total EV Models = DISTINCTCOUNT('EV Master'[vehicle_id])
+
+Avg Driving Range (km) = AVERAGE('EV Master'[range_km])
+
+Avg Customer Rating = AVERAGE('EV Master'[customer_rating])
+
+Avg Price (USD) = AVERAGE('EV Master'[price_usd])
+
+Total CO2 Saved (Tons/Yr) = SUM('EV Master'[co2_saved_tons_per_year])
+
+Range per kWh Efficiency = DIVIDE(AVERAGE('EV Master'[range_km]), AVERAGE('EV Master'[battery_capacity_kwh]), 0)
+
+Market Share % = 
+DIVIDE(
+    [Total Annual Sales],
+    CALCULATE([Total Annual Sales], ALLSELECTED('EV Master')),
+    0
+)
